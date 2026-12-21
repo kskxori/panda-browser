@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PandaBrowser</AssemblyName>
+    <RootNamespace>PandaBrowser</RootNamespace>
+    <Version>2.02.00</Version>
+    <Product>Panda Browser</Product>
+    <Description>Low-RAM, lightweight Windows 10/11 desktop browser ported from kskxori/panda-browser.</Description>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\panda-browser.svg" />
+  </ItemGroup>
+
+</Project>
