@@ -25,31 +25,23 @@ Or open `PandaBrowser.sln` in Visual Studio 2022 and press **F5**.
 ```text
 panda-browser-windows/
 ├── PandaBrowser.sln
+├── package-release.ps1
 ├── .gitignore
 ├── README.md
+├── installer-web/
+│   └── index.html                    # Cloudflare Pages / R2 download landing page
 └── src/
-    └── PandaBrowser/
-        ├── PandaBrowser.csproj
-        ├── app.manifest
-        ├── App.xaml
-        ├── App.xaml.cs
-        ├── Assets/
-        │   └── panda-browser.svg
-        ├── Models/
-        │   └── BrowserModels.cs
-        ├── Core/
-        │   ├── ProfileStore.cs
-        │   ├── ContentBlocker.cs
-        │   └── PasswordAutofill.cs
-        ├── Engine/
-        │   ├── HtmlScanner.cs
-        │   └── CdpServer.cs
-        └── UI/
-            ├── MainWindow.xaml
-            ├── MainWindow.xaml.cs
-            ├── InternalPages.cs
-            └── BrowserDialogs.cs
+    ├── PandaBrowser/                 # Main browser (.NET 8 + WPF + WebView2)
+    └── PandaBrowser.Installer/       # Guided setup wizard (PandaBrowserSetup.exe)
 ```
+
+## Build Cloudflare Release ZIP
+
+```powershell
+.\package-release.ps1 -Version "2.02.00" -Runtime "win-x64"
+```
+
+Upload the generated `panda-browser-windows-v2.02.00.zip` to **Cloudflare R2** (or Cloudflare Pages), paste the public URL and printed SHA-256 hash into `CONFIG` inside `installer-web/index.html`, and deploy `installer-web/` to Cloudflare Pages.
 
 ## Publish a Lightweight Release Build
 
