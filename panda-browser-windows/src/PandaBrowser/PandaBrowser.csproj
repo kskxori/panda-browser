@@ -20,7 +20,36 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\panda-browser.svg" />
+    <Resource Include="Assets\panda-browser.svg" Condition="Exists('Assets\panda-browser.svg')" />
+    <Resource Include="..\Assets\panda-browser.svg" Condition="!Exists('Assets\panda-browser.svg') And Exists('..\Assets\panda-browser.svg')">
+      <Link>Assets\panda-browser.svg</Link>
+    </Resource>
+  </ItemGroup>
+
+  <!-- Fallback links if folders sit directly under src/ instead of src/PandaBrowser/ -->
+  <ItemGroup Condition="!Exists('Models') And Exists('..\Models')">
+    <Compile Include="..\Models\**\*.cs">
+      <Link>Models\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('Core') And Exists('..\Core')">
+    <Compile Include="..\Core\**\*.cs">
+      <Link>Core\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('Engine') And Exists('..\Engine')">
+    <Compile Include="..\Engine\**\*.cs">
+      <Link>Engine\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('UI') And Exists('..\UI')">
+    <Compile Include="..\UI\**\*.cs">
+      <Link>UI\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+    <Page Include="..\UI\**\*.xaml">
+      <Link>UI\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
 </Project>
