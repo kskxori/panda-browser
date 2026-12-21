@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PandaBrowserSetup</AssemblyName>
+    <RootNamespace>PandaBrowser.Installer</RootNamespace>
+    <Version>2.02.00</Version>
+    <Product>Panda Browser Setup</Product>
+    <Description>Guided Windows 10/11 installer for Panda Browser.</Description>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+</Project>
